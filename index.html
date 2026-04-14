@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFlow - Seu App de Academia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Menu Mobile -->
+    <nav id="mobile-menu" class="mobile-menu">
+        <button id="close-menu-btn" class="close-menu-btn">✕</button>
+        <ul>
+            <li><a href="#profile-section">Perfil</a></li>
+            <li><a href="#bmi-section">IMC</a></li>
+            <li><a href="#workout-form">Treino</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Gym<span>Flow</span></h1>
+            <p>Acompanhe sua evolução diária</p>
+            <button id="hamburger-btn" class="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <main class="main-layout">
+            <div class="column-left">
+                <!-- Sumário / Perfil -->
+                <section id="profile-section" class="app-card">
+                    <h2>Perfil do Atleta</h2>
+                    <div class="app-form profile-grid">
+                        <input type="text" id="user-name" class="app-form__input" placeholder="Nome">
+                        <input type="text" id="user-surname" class="app-form__input" placeholder="Sobrenome">
+                        <input type="number" id="user-age" class="app-form__input" placeholder="Idade">
+                        <input type="number" id="user-height" class="app-form__input" placeholder="Altura (cm)" step="1">
+                        <input type="number" id="user-weight" class="app-form__input" placeholder="Peso (kg)" step="0.1">
+                        <select id="user-sex" class="app-form__input">
+                            <option value="">Sexo</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Feminino</option>
+                            <option value="O">Outro</option>
+                        </select>
+                    </div>
+                    <button id="save-profile-btn" class="btn btn--primary">Gravar Dados</button>
+                    <button id="clear-profile-history-btn" class="btn btn--danger" style="margin-top: 5px; font-size: 0.8rem; padding: 8px;">Limpar Histórico de Evolução</button>
+                    <div id="profile-history" class="profile-history"></div>
+                </section>
+
+                <!-- Seção de IMC -->
+                <section id="bmi-section" class="app-card">
+                    <h2>Calculadora de IMC</h2>
+                    <div class="app-form">
+                        <div class="app-form__row">
+                            <input type="number" id="bmi-weight" class="app-form__input" placeholder="Peso (kg)" step="0.1">
+                            <input type="number" id="bmi-height" class="app-form__input" placeholder="Altura (cm)" step="1">
+                        </div>
+                        <button id="btn-bmi" class="btn btn--primary">Calcular IMC</button>
+                        <div id="bmi-result" class="bmi-result"></div>
+                    </div>
+                </section>
+
+                <section id="workout-form" class="app-card">
+                    <h2>Adicionar Exercício</h2>
+                    <form id="gym-form" class="app-form">
+                        <input type="text" id="exercise" class="app-form__input" placeholder="Nome do exercício" required>
+                        <div class="app-form__row">
+                            <input type="number" id="sets" class="app-form__input" placeholder="Séries" required>
+                            <input type="number" id="reps" class="app-form__input" placeholder="Reps" required>
+                            <input type="number" id="weight" class="app-form__input" placeholder="Peso (kg)" required>
+                        </div>
+                        <button type="submit" id="add-btn" class="btn btn--primary">Registrar Treino</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="column-right">
+                <!-- Seção de Calendário -->
+                <section id="calendar-section" class="app-card">
+                    <h2 id="calendar-month-year">Mês/Ano</h2>
+                    <div class="calendar-days-week"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </section>
+
+                <section id="workout-list-section" class="app-card">
+                    <h2>Meus Treinos</h2>
+                    <ul id="workout-list" class="workout-list"></ul>
+                    <button id="clear-all" class="btn btn--danger">Limpar Histórico</button>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
